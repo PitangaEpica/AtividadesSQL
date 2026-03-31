@@ -1,0 +1,59 @@
+CREATE TABLE Alunos(
+	Id int IDENTITY(1,1) NOT NULL,
+	Nome varchar(255) NULL,
+	Idade int NULL,
+	Salario money NULL,
+	Genero varchar(255) NULL,
+	Nota int NULL
+)
+
+DELETE Alunos
+
+INSERT INTO Alunos (Nome,Idade,Salario,Genero,Nota) Values
+('Pietro',18, 4000,'Heterosexual',7),
+('Lima',15, 0,'Heterosexual másculo',10),
+('Biasin',10, 50,'Homosexual',3),
+('Gaio',999, 40000,'Heterosexual',100),
+('Gol',19, 4,'Heterosexual',9),
+('Lorenzo',30, 9999999,'Heterosexual',10),
+('Cecchin',3, 4000,'Heterosexual',8),
+('Borga',21, 9,'MAOB100%',10)
+
+
+SELECT * FROM Alunos
+
+SELECT Nome FROM Alunos
+
+SELECT * FROM Alunos WHERE Idade>=18
+
+SELECT * FROM Alunos WHERE Nota>=7
+
+SELECT * FROM Alunos WHERE Nota<6
+
+SELECT * FROM Alunos WHERE Idade>=18 AND Idade<=20
+
+SELECT * FROM Alunos WHERE Nome='Gol'
+
+SELECT * FROM Alunos WHERE Nome LIKE 'B%'
+
+SELECT * FROM Alunos WHERE Nome LIKE '%o'
+
+SELECT * FROM Alunos WHERE Idade!=18
+
+SELECT * FROM Alunos ORDER BY Nome
+
+SELECT * FROM Alunos ORDER BY Nota DESC
+
+SELECT * FROM Alunos ORDER BY Idade,Nome
+
+SELECT AVG(Nota) Media FROM Alunos
+
+SELECT MAX(Nota) Maxima FROM Alunos
+
+SELECT MIN(Nota) Minima FROM Alunos
+
+SELECT COUNT(Id) QuantosHa FROM Alunos
+
+SELECT Nome+' passo' Aprovados FROM Alunos WHERE Nota>7
+
+SELECT Nome+' nao passo' Reprovados FROM Alunos WHERE Nota<7
